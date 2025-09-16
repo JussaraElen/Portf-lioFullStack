@@ -1,0 +1,80 @@
+/* Paleta Dark + Terracota */
+:root {
+    --fundo: #1E1E1E;
+    --primaria: #D9825F; /* Terracota */
+    --secundaria: #F5E0DC; /* Detalhes claros */
+    --texto: #FDF4F0;
+    --texto-secundario: #E0C7B0;
+    --borda: #D9825F33; /* sombra/linha sutil */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: var(--primaria);
+    color: var(--fundo);
+    padding: 20px;
+    text-align: center;
+    font-size: 1.8em;
+    font-weight: bold;
+    border-bottom: 3px solid var(--borda);
+}
+
+main {
+    padding: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1, h2, h3 {
+    color: var(--primaria);
+}
+
+p {
+    color: var(--texto-secundario);
+    line-height: 1.6em;
+}
+
+/* Botões modernos */
+button {
+    background-color: var(--primaria);
+    border: none;
+    color: var(--fundo);
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #c66b4b;
+}
+
+/* Formulários */
+input {
+    padding: 10px;
+    margin: 5px 0 15px 0;
+    border-radius: 4px;
+    border: 1px solid var(--borda);
+    width: 100%;
+    background-color: #2A2A2A;
+    color: var(--texto);
+}
+
+input::placeholder {
+    color: var(--texto-secundario);
+}
+
+pre {
+    background-color: #2A2A2A;
+    padding: 15px;
+    border-radius: 6px;
+    color: var(--texto-secundario);
+}

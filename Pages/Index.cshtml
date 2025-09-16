@@ -1,0 +1,45 @@
+﻿@page
+@model PortfólioFullStack.Pages.IndexModel
+
+
+<header>
+    Plataforma de Orçamentos
+</header>
+
+<main>
+    <h2>Bem-vindo(a)!</h2>
+    <p>Este é um protótipo moderno para demonstrar meu conhecimento Fullstack.</p>
+
+    <h3>Exemplo de interação:</h3>
+    <form id="orcamentoForm">
+        <input type="text" id="cliente" placeholder="Nome do cliente" required>
+        <input type="text" id="servico" placeholder="Serviço" required>
+        <input type="number" id="valor" placeholder="Valor" required>
+        <button type="submit">Enviar Orçamento</button>
+    </form>
+
+    <pre id="resposta"></pre>
+</main>
+
+@section Scripts {
+    <script>
+        document.getElementById("orcamentoForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const dados = {
+                cliente: document.getElementById("cliente").value,
+                servico: document.getElementById("servico").value,
+                valor: parseFloat(document.getElementById("valor").value)
+            };
+
+            // Aqui vamos usar um endpoint simulado apenas para mostrar funcionalidade
+            const res = await fetch("https://jsonplaceholder.typicode.com/posts", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dados)
+            });
+
+            const resposta = await res.json();
+            document.getElementById("resposta").innerText = JSON.stringify(resposta, null, 2);
+        });
+    </script>
+}
